@@ -2,14 +2,18 @@
 #include <time.h>
 
 int main() {
-    int data [] = {9, 8, 10, 6, 7};
+    int data[] = {9, 8, 10, 6, 7};
     int n = sizeof(data) / sizeof(data[0]);
     int i, j, min, temp;
+    clock_t mulai, selesai;
+    double waktu;
 
-    printf("Sebelum diururtkan: ");
-    for (i = 0; i < n; i++){
+    printf("Sebelum diurutkan: ");
+    for (i = 0; i < n; i++) {
         printf("%d ", data[i]);
     }
+
+    mulai = clock();
 
     for (i = 0; i < n - 1; i++) {
         min = i;
@@ -18,17 +22,23 @@ int main() {
             if (data[j] < data[min]) {
                 min = j;
             }
-            
         }
-    temp = data[i];
-    data[i] = data[min];
-    data[min] = temp;
+
+        temp = data[i];
+        data[i] = data[min];
+        data[min] = temp;
     }
 
-    printf("Sesudah diurutkan: ");
+    selesai = clock();
+
+    waktu = (double)(selesai - mulai) / CLOCKS_PER_SEC;
+
+    printf("\nSesudah diurutkan: ");
     for (i = 0; i < n; i++) {
         printf("%d ", data[i]);
     }
-    
+
+    printf("\nWaktu pengurutan: %.6f detik\n", waktu);
+
     return 0;
 }
