@@ -11,8 +11,6 @@ int main (){
 
     struct rusage memori;
 
-    mulai = clock();
-
     printf("Ukuran dataset: %d\n", n);
     printf("Sebelum diurutkan: ");
 
