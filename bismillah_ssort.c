@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <time.h>
-#include <sys/resources.h> 
+#include <sys/resource.h> 
 
 int main (){
     int data [] = {9, 8, 10, 6, 7, 4, 2, 3, 1, 5};
@@ -14,6 +14,16 @@ int main (){
     mulai = clock();
 
     printf("Ukuran dataset: %d\n", n);
+    printf("Sebelum diurutkan: ");
+
+    for (i = 0; i < n; i++){
+        printf("%d ", data [i]);
+    }
+    
+    printf("\n");
+    
+    mulai = clock();
+
     for (i = 0; i < n - 1; i++) {
         indeks_terkecil = i;
 
