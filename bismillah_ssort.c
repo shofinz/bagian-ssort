@@ -5,7 +5,7 @@
 int main (){
     int data [] = {9, 8, 10, 6, 7, 4, 2, 3, 1, 5};
     int n = 10;
-    int i, j, min, temp;
+    int i, j, indeks_terkecil, temp;
     clock_t mulai, selesai;
     double waktu;
 
@@ -15,16 +15,16 @@ int main (){
 
     printf("Ukuran dataset: %d\n", n);
     for (i = 0; i < n - 1; i++) {
-        min = i;
+        indeks_terkecil = i;
 
         for (j = i + 1; j < n; j++) {
-            if (data [j] < data [min]) {
-                min = j;
+            if (data [j] < data [indeks_terkecil]) {
+                indeks_terkecil = j;
             }
         }
         temp = data [i];
-        data [i] = data [min];
-        data [min] = temp;
+        data [i] = data [indeks_terkecil];
+        data [indeks_terkecil] = temp;
 
     }
     selesai = clock();
