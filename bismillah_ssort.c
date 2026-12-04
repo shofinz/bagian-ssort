@@ -1,10 +1,11 @@
 #include <stdio.h>
 
 int main (){
-    int data [] = {9, 8, 6, 7, 4};
-    int n = 5;
+    int data [] = {9, 8, 10, 6, 7, 4, 2, 3, 1, 5};
+    int n = 10;
     int i, j, min, temp;
 
+    printf("Ukuran dataset: %d\n", n);
     for (i = 0; i < n - 1; i++) {
         min = i;
 
